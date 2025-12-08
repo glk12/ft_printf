@@ -6,18 +6,23 @@
 /*   By: glopes-a <glopes-a@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/22 15:43:48 by glopes-a          #+#    #+#             */
-/*   Updated: 2025/11/25 19:38:04 by glopes-a         ###   ########.fr       */
+/*   Updated: 2025/12/08 15:51:28 by glopes-a         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-static void	put_type(va_list args, char c)
+static int put_type(va_list args, char c)
 {
-	if (c == 'd')
-		ft_putnbr(va_arg(args, int));
+	if (c == 'd' || c == 'i')
+		return(ft_putnbr(va_arg(args, int)));
 	if (c == 's')
-		ft_putstr(va_arg(args, char *));
+		return(ft_putstr(va_arg(args, char *)));
+	if (c == 'c')
+		return(ft_putchar(va_arg(args, int)));
+	if (c == 'u')
+		return(ft_putnbr_unsigned(va_arg(args, unsigned int)));
+	return (0);
 }
 
 int	ft_printf(const char *s, ...)
@@ -33,20 +38,23 @@ int	ft_printf(const char *s, ...)
 		{
 			s++;
 			if(*s != '%')
-				put_type(args, *s);
+				count += put_type(args, *s);
+			else
+				count += ft_putchar(*s);
 		}
 		else
-			ft_putchar(*s);
-		count++;
+			count += ft_putchar(*s);
 		s++;
 	}
+	va_end(args);
 	return (count);
 }
 
 #include <stdio.h>
 int main()
 {
-	printf("Ola");
-	ft_printf("Ola");
+	printf(" %i", printf("Ola %c %u %%",'c', 3824721));
+	printf("\n");
+	ft_printf(" %i", ft_printf("Ola %c %u %%",'c', 3824721));
 	return (0);
 }

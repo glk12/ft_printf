@@ -6,13 +6,14 @@
 /*   By: glopes-a <glopes-a@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/25 19:42:43 by glopes-a          #+#    #+#             */
-/*   Updated: 2025/11/25 19:43:16 by glopes-a         ###   ########.fr       */
+/*   Updated: 2025/11/27 17:51:37 by glopes-a         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-void	ft_putchar(char c)
+int	ft_putchar(char c)
 {
 	write(1, &c, 1);
+	return (1);
 }

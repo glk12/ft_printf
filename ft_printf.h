@@ -6,7 +6,7 @@
 /*   By: glopes-a <glopes-a@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/22 15:47:44 by glopes-a          #+#    #+#             */
-/*   Updated: 2025/11/25 19:35:31 by glopes-a         ###   ########.fr       */
+/*   Updated: 2025/11/27 18:16:35 by glopes-a         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,8 @@
 # include <stdlib.h>
 
 int	ft_printf(const char *s, ...);
-void	ft_putchar(char c);
-void	ft_putnbr(int n);
-void	ft_putstr(char *s);
+int	ft_putchar(char c);
+int	ft_putnbr(int n);
+int	ft_putstr(char *s);
+int	ft_putnbr_unsigned(unsigned int n);
 #endif
