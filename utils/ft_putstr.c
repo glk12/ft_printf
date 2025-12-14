@@ -6,7 +6,7 @@
 /*   By: glopes-a <glopes-a@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/25 19:17:11 by glopes-a          #+#    #+#             */
-/*   Updated: 2025/11/27 18:17:48 by glopes-a         ###   ########.fr       */
+/*   Updated: 2025/12/11 18:24:17 by glopes-a         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,10 @@ int	ft_putstr(char *s)
 	int	count;
 
 	if (!s)
-		return (0);
+	{
+		write(1, "(null)", 6);
+		return (6);
+	}
 	count = 0;
 	while (*s)
 	{

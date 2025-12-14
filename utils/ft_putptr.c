@@ -1,25 +1,34 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_printf.h                                        :+:      :+:    :+:   */
+/*   ft_putptr.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: glopes-a <glopes-a@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/11/22 15:47:44 by glopes-a          #+#    #+#             */
-/*   Updated: 2025/11/27 18:16:35 by glopes-a         ###   ########.fr       */
+/*   Created: 2025/12/11 17:26:23 by glopes-a          #+#    #+#             */
+/*   Updated: 2025/12/11 18:24:38 by glopes-a         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef FT_PRINTF_H
-# define FT_PRINTF_H
+#include "ft_printf.h"
 
-# include <stdarg.h>
-# include <unistd.h>
-# include <stdlib.h>
-
-int	ft_printf(const char *s, ...);
-int	ft_putchar(char c);
-int	ft_putnbr(int n);
-int	ft_putstr(char *s);
-int	ft_putnbr_unsigned(unsigned int n);
-#endif
+int	ft_putptr(void *ptr)
+{
+	int	len;
+	int	hexlen;
+	
+	len = 0;
+	if (!ptr)
+	{
+		write(1, "(nil)", 5);
+		return (5);
+	}
+	if (ft_putstr("0x") == -1)
+		return (-1);
+	len += 2;
+	hexlen = ft_puthex((unsigned long) ptr, 'l');
+	if (hexlen < 0)
+		return (-1);
+	len += hexlen;
+	return (len);
+}

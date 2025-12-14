@@ -6,7 +6,7 @@
 /*   By: glopes-a <glopes-a@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/22 15:43:48 by glopes-a          #+#    #+#             */
-/*   Updated: 2025/12/08 15:51:28 by glopes-a         ###   ########.fr       */
+/*   Updated: 2025/12/11 17:47:44 by glopes-a         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,12 @@ static int put_type(va_list args, char c)
 		return(ft_putchar(va_arg(args, int)));
 	if (c == 'u')
 		return(ft_putnbr_unsigned(va_arg(args, unsigned int)));
+	if (c == 'p')
+		return(ft_putptr(va_arg(args, void *)));
+	if (c == 'x')
+		return(ft_puthex(va_arg(args, unsigned int), 'l'));
+	if (c == 'X')
+		return(ft_puthex(va_arg(args, unsigned int), 'u'));
 	return (0);
 }
 
@@ -53,8 +59,10 @@ int	ft_printf(const char *s, ...)
 #include <stdio.h>
 int main()
 {
-	printf(" %i", printf("Ola %c %u %%",'c', 3824721));
+	int n = 445;
+
+	printf(" %i", printf("Ola %X", n));
 	printf("\n");
-	ft_printf(" %i", ft_printf("Ola %c %u %%",'c', 3824721));
+	ft_printf(" %i", ft_printf("Ola %X", n));
 	return (0);
 }

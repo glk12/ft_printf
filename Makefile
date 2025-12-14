@@ -1,17 +1,21 @@
 NAME =	libftprintf.a 
 
 SRCS = ft_printf.c \
-	ft_putstr.c \
-	ft_putnbr.c \
-	ft_putchar.c \
-	ft_putnbr_unsigned.c
+	utils/ft_putstr.c \
+	utils/ft_putnbr.c \
+	utils/ft_putchar.c \
+	utils/ft_putnbr_unsigned.c \
+	utils/ft_putptr.c \
+	utils/ft_puthex.c
 
 OBJS = $(SRCS:.c=.o)
 
 CFLAGS = -Wall -Wextra -Werror
 
+INCLUDES = -I includes
+
 %.o: %.c
-	cc $(CFLAGS) -c $< -o $@
+		cc $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 all: $(NAME)
 
