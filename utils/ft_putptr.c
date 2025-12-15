@@ -16,7 +16,7 @@ int	ft_putptr(void *ptr)
 {
 	int	len;
 	int	hexlen;
-	
+
 	len = 0;
 	if (!ptr)
 	{

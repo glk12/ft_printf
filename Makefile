@@ -1,4 +1,4 @@
-NAME =	libftprintf.a 
+NAME =	libftprintf.a
 
 SRCS = ft_printf.c \
 	utils/ft_putstr.c \
@@ -11,7 +11,6 @@ SRCS = ft_printf.c \
 OBJS = $(SRCS:.c=.o)
 
 CFLAGS = -Wall -Wextra -Werror
-
 INCLUDES = -I includes
 
 %.o: %.c
