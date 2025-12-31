@@ -1,8 +1,7 @@
-*This project has been created as part of the 42 curriculum by glopes-a.*
 
 ## Description
 
-The ft_printf project is a recreation of the standard C library function `printf`.
+The printf project is a recreation of the standard C library function `printf`.
 
 The project includes support for the following conversion specifiers:
 - `%c` - Print a single character
@@ -26,7 +25,7 @@ This will create a static library `libftprintf.a` containing all the necessary f
 
 Compile your program with:
 ```bash
-cc -Werror -Wextra -Wall -I includes ft_printf.c libftprintf.a
+cc -Werror -Wextra -Wall -I includes printf.c libftprintf.a
 ```
 ## Resources
 
